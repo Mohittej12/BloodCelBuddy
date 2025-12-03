@@ -1,0 +1,286 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E3F2FD">
+
+    <!-- Preloader -->
+    <ProgressBar
+        android:id="@+id/preloader"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+    <!-- Main Content with ScrollView -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:id="@+id/mainContent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:gravity="center_horizontal">
+
+        <!-- Back Button -->
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_back_arrow"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:layout_gravity="start"
+            android:padding="8dp" />
+
+        <!-- Feedback Form -->
+        <LinearLayout
+            android:id="@+id/feedbackForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:id="@+id/feedbackTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⭐BloodCellBuddy – Feedback Form"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="#1565C0"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="We value your feedback to improve BloodCellBuddy. Please take a moment to share your experience."
+                android:textSize="13sp"
+                android:textColor="#000000"
+                android:paddingBottom="12dp" />
+
+            <!-- Question 1: Overall rating (1-10) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. How would you rate your overall experience? (1-10)"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#E91E63"
+                android:paddingTop="10dp" />
+
+            <SeekBar
+                android:id="@+id/seekOverall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="9"
+                android:progress="4"
+                android:progressTint="#4CAF50"
+                android:thumbTint="#4CAF50" />
+
+            <TextView
+                android:id="@+id/tvOverallValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rating: 5"
+                android:textColor="#2196F3"
+                android:textStyle="bold"
+                android:paddingBottom="12dp" />
+
+            <!-- Question 2: WBC detection accuracy -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2. Was the WBC detection accurate based on your observation?"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#E91E63"
+                android:paddingTop="10dp" />
+
+            <RadioGroup
+                android:id="@+id/rgAccuracy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <RadioButton android:id="@+id/rbVeryInaccurate" android:textColor="#000000" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Very Inaccurate" />
+                <RadioButton android:id="@+id/rbInaccurate" android:textColor="#000000" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inaccurate" />
+                <RadioButton android:id="@+id/rbNeutral" android:textColor="#000000" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Neutral" />
+                <RadioButton android:id="@+id/rbAccurate" android:textColor="#000000" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Accurate" />
+                <RadioButton android:id="@+id/rbVeryAccurate" android:textColor="#000000" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Very Accurate" />
+            </RadioGroup>
+
+            <!-- Question 3: Processing speed (1-10) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="3. How efficient was the image processing and result generation speed? (1-10)"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#E91E63"
+                android:paddingTop="10dp" />
+
+            <SeekBar
+                android:id="@+id/seekSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="9"
+                android:progress="4"
+                android:progressTint="#4CAF50"
+                android:thumbTint="#4CAF50" />
+
+            <TextView
+                android:id="@+id/tvSpeedValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rating: 5"
+                android:textColor="#2196F3"
+                android:textStyle="bold"
+                android:paddingBottom="12dp" />
+
+            <!-- Question 6: Which feature was most useful -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="6. Which feature was most useful to you?"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#E91E63"
+                android:paddingTop="10dp" />
+                android:paddingTop="6dp" />
+
+            <EditText
+                android:id="@+id/etMostUseful"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Short text (e.g., Image Enhancement, Detection Report)"
+                android:inputType="text"
+                android:paddingBottom="10dp" />
+
+            <!-- Question 8: Suggestions -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="8. Any suggestions to improve detection accuracy, UI, or process flow?"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#E91E63"
+                android:paddingTop="10dp" />
+
+            <EditText
+                android:id="@+id/etSuggestions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Optional"
+                android:paddingBottom="10dp" />
+
+            <!-- Recommendation -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="9. Would you recommend BloodCellBuddy to others?"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#E91E63"
+                android:paddingTop="10dp" />
+
+            <RadioGroup
+                android:id="@+id/rgRecommend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="12dp">
+                <RadioButton android:id="@+id/rbYes" android:textColor="#000000" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Yes" />
+                <RadioButton android:id="@+id/rbMaybe" android:textColor="#000000" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Maybe" />
+                <RadioButton android:id="@+id/rbNo" android:textColor="#000000" android:textStyle="bold"  android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No" />
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/btnSubmitFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SUBMIT FEEDBACK"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#FF4081"
+                android:textColor="@android:color/white" />
+
+        </LinearLayout>
+
+        <!-- THANK YOU -->
+        <TextView
+            android:id="@+id/thankYouText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="THANK YOU!"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:textColor="#3F51B5"
+            android:visibility="gone"
+            android:layout_marginTop="40dp"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/messageText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your WBC analysis report has been generated successfully."
+            android:textSize="16sp"
+            android:textColor="#4CAF50"
+            android:visibility="gone"
+            android:layout_marginTop="10dp"
+            android:gravity="center" />
+
+        <!-- Download Button -->
+        <Button
+            android:id="@+id/downloadButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Download PDF"
+            android:backgroundTint="#4CAF50"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:padding="14dp"
+            android:layout_marginTop="30dp" />
+
+        <!-- Progress Bar -->
+        <ProgressBar
+            android:id="@+id/downloadProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginTop="16dp"
+            android:progress="0"
+            android:max="100"
+            android:progressTint="#4CAF50" />
+
+        <!-- Status Text -->
+        <TextView
+            android:id="@+id/downloadStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Downloading..."
+            android:textColor="#333333"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
+        <!-- Dashboard Button -->
+        <Button
+            android:id="@+id/btnGoDashboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Go Back to Start New Analysis"
+            android:backgroundTint="#2196F3"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:padding="14dp"
+            android:layout_marginTop="24dp" />
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

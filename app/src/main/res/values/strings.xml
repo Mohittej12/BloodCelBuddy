@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">BloodCelBuddy</string>
+
+    <string-array name="upload_options">
+        <item>Select Images here</item>
+        <item>Gallery</item>
+        <item>Camera</item>
+        <item>Document Scanner</item>
+    </string-array>
+</resources>
